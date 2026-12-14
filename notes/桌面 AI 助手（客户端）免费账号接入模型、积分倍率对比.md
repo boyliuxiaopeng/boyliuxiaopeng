@@ -1,3 +1,6 @@
+2026年12月14日
+<img width="3061" height="1937" alt="20b163ef-a252-4e74-bc61-a48ee9e623d6" src="https://github.com/user-attachments/assets/cfb0c695-807d-404d-a052-b689d9f19a77" />
+
 2026年12月1日
 <img width="3286" height="1742" alt="d24d5fdd-1ab9-43d8-93f8-fcbbc78cd455" src="https://github.com/user-attachments/assets/6e3ca106-0e85-4ae1-be84-59177e1c847b" />
 
