@@ -50,7 +50,7 @@
 This profile README is based on a template by [Andrej Marinchenko](https://github.com/BEPb) & [vikram-singh9](https://github.com/vikram-singh9) &[Rammal-Ahmed
 ](https://github.com/Rammal-Ahmed/Rammal-Ahmed)
 
-Used under the [MIT License](./LICENSE) & [MIT](LICENSE)
+License: [MIT License](./LICENSE) & [MIT](LICENSE)
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=footer&text=Thanks%20for%20Visiting!&fontSize=60&fontAlignY=62&fontColor=ffffff&desc=Let%27s%20Connect%20and%20Build%20Something%20Amazing!&descSize=28&descAlignY=82" alt="Thanks for Visiting! Let's Connect and Build Something Amazing!" />
