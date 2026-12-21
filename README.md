@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Welcome%20to%20my%20Profile!&fontSize=64&fontAlignY=40&fontColor=ffffff" alt="Welcome to my Profile!" />
+</p>
+
+
 ![](assets/Bottom_up.png)
 
 
