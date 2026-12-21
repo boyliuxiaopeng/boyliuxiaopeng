@@ -2,10 +2,6 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Welcome%20to%20my%20Profile!&fontSize=64&fontAlignY=40&fontColor=ffffff" alt="Welcome to my Profile!" />
 </p>
 
-
-![](assets/Bottom_up.png)
-
-
 <!--   my-ticker -->    
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?color=%2336BCF7&center=true&vCenter=true&width=600&lines=Hi+guys+👋,+I+am+boyliuxiaopeng;I+am+a+physics+teacher,Welcome+to+My+Profile;Over+3+years+of+Physics+teaching+experience;Always+learning+new+things;🎙AIGC+enthusiast)](https://git.io/typing-svg)
 
@@ -51,8 +47,11 @@
 
 ### 🙏 Credits
 
-This profile README is based on a template by [Andrej Marinchenko](https://github.com/BEPb) & [vikram-singh9](https://github.com/vikram-singh9)
+This profile README is based on a template by [Andrej Marinchenko](https://github.com/BEPb) & [vikram-singh9](https://github.com/vikram-singh9) &[Rammal-Ahmed
+](https://github.com/Rammal-Ahmed/Rammal-Ahmed)
 
 Used under the [MIT License](./LICENSE) & [MIT](LICENSE)
 
-![](assets/Bottom_down.svg)
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=footer&text=Thanks%20for%20Visiting!&fontSize=60&fontAlignY=62&fontColor=ffffff&desc=Let%27s%20Connect%20and%20Build%20Something%20Amazing!&descSize=28&descAlignY=82" alt="Thanks for Visiting! Let's Connect and Build Something Amazing!" />
+</p>
