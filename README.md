@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&pause=1500&color=%2336BCF7&center=true&vCenter=true&width=980&height=110&lines=Hi+guys+%F0%9F%91%8B%2C+I+am+boyliuxiaopeng;I+am+a+physics+teacher+%7C+SI+Experience+Officer;Over+4+years+of+Physics+teaching+experience;Always+learning+new+things+and+AIGC+enthusiast" alt="Typing animation: Hi guys, I am boyliuxiaopeng" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&pause=1500&color=%2336BCF7&center=true&vCenter=true&width=980&height=110&lines=Hi+guys+%F0%9F%91%8B%2C+I+am+boyliuxiaopeng;physics+teacher+%7C+SI+Experience+Officer;Over+4+years+of+Physics+teaching+experience;Always+learning+new+things+and+AIGC+enthusiast" alt="Typing animation: Hi guys, I am boyliuxiaopeng" />
 </p>
 
 
