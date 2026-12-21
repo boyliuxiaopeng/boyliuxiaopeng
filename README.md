@@ -62,7 +62,7 @@
 
 ### 🙏 Credits
 
-This profile README is based on a template by [Rammal-Ahmed](https://github.com/Rammal-Ahmed/Rammal-Ahmed) & [Andrej Marinchenko](https://github.com/BEPb) and [vikram-singh9](https://github.com/vikram-singh9).
+This profile README is based on a template by [Rammal-Ahmed](https://github.com/Rammal-Ahmed/Rammal-Ahmed) and [Andrej Marinchenko](https://github.com/BEPb).
 
 License: [MIT License](./LICENSE) & [MIT](LICENSE)
 
