@@ -47,17 +47,46 @@
   </picture>
 </p>
 
+<p align="center"><img src="https://github-readme-stats.vercel.app/api?username=boyliuxiaopeng&show_icons=true&locale=en&theme=neon" alt="boyliuxiaopeng" /></p>
+
 
 <h3 align="left">Languages and Tools:</h3>
-<p align="left"> 
-  <a href="https://www.docker.com/" target="_light" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> 
-  <a href="https://www.photoshop.com/en" target="_light" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> 
-  <a href="https://www.python.org" target="_light" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> 
+<p align="center">
+<!-- Windows -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/windows11/windows11-original.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/windows11/windows11-original.svg">
+  <a href="https://www.microsoft.com/windows" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/windows11/windows11-original.svg" alt="windows" width="40" height="40"/></a>
+</picture> 
+<!-- Office -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=office&theme=dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=office&theme=light">
+  <a href="https://www.office.com/" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=office&theme=light" alt="microsoft office" width="40" height="40"/></a>
+</picture>
+<!-- Docker -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg">
+  <a href="https://www.docker.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/></a>
+</picture>
+<!-- Photoshop -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-plain.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-plain.svg">
+  <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-plain.svg" alt="photoshop" width="40" height="40"/></a>
+</picture>
+<!-- Python -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
+  <a href="https://www.python.org" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/></a>
+</picture>
+
 </p>
 
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=boyliuxiaopeng&show_icons=true&locale=en&layout=compact&theme=synthwave" alt="boyliuxiaopeng" /></p>
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=boyliuxiaopeng&show_icons=true&locale=en&theme=synthwave" alt="boyliuxiaopeng" /></p>
+<p align="center"><img src="https://github-readme-stats.vercel.app/api/top-langs?username=boyliuxiaopeng&show_icons=true&locale=en&layout=compact&theme=outrun" alt="boyliuxiaopeng" /></p>
 
 
 ### 🙏 Credits
