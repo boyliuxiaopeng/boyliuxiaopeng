@@ -50,7 +50,7 @@
 <p align="center"><img src="https://github-readme-stats.vercel.app/api?username=boyliuxiaopeng&show_icons=true&locale=en&theme=neon" alt="boyliuxiaopeng" /></p>
 
 
-<h3 align="left">Languages and Tools:</h3>
+<h3 align="left">Languages and Tools </h3>
 <p align="center">
 <!-- Windows -->
 <picture>
@@ -97,15 +97,13 @@ License: [MIT License](./LICENSE) & [MIT](LICENSE)
 
 
 
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=footer&text=Thanks%20for%20Visiting!&fontSize=60&fontAlignY=62&fontColor=ffffff&desc=Let%27s%20Connect%20and%20Build%20Something%20Amazing!&descSize=28&descAlignY=82" alt="Thanks for Visiting! Let's Connect and Build Something Amazing!" />
+</p>
+
 <details>
-<summary><b style="font-size:2.0em">📡 Connect with me:</b></summary>
+<summary><b style="font-size:2.0em">📡 Connect with me </b></summary>
 <p align="left">
 <a href="mailto:boyliuxiaopeng@gmail.com" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/48fc16510721dcd86adc50c2e366e5d7c76142ab/assets/Gmail.svg" alt="Gmail" height="30" width="35" /></a>
 </p>
 </details>
-
-
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=footer&text=Thanks%20for%20Visiting!&fontSize=60&fontAlignY=62&fontColor=ffffff&desc=Let%27s%20Connect%20and%20Build%20Something%20Amazing!&descSize=28&descAlignY=82" alt="Thanks for Visiting! Let's Connect and Build Something Amazing!" />
-</p>
