@@ -96,15 +96,15 @@ This profile README is based on a template by [Rammal-Ahmed](https://github.com/
 License: [MIT License](./LICENSE) & [MIT](LICENSE)
 
 
+
 <details>
-<summary><h3 align="left">📡Connect with me:</h3></summary>
+<summary><b style="font-size:2.0em">📡 Connect with me:</b></summary>
 <p align="left">
-<a href="https://x.com/AlphaLorien" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/c36c00d9884e2fb6d4b94948491bc458e0b14e47/assets/twitter.svg" alt="AlphaLorien" height="30" width="40" /></a>
-<a href="https://www.facebook.com/boyliuxiaopeng" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/c36c00d9884e2fb6d4b94948491bc458e0b14e47/assets/facebook.svg" alt="boyliuxiaopeng" height="30" width="40" /></a>
-<a href="https://www.instagram.com/isxiaopengya/" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/c36c00d9884e2fb6d4b94948491bc458e0b14e47/assets/instagram.svg" alt="isxiaopengya/" height="30" width="40" /></a>
-<a href="boyliuxiaopeng:boyliuxiaopeng@gmail.com" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/48fc16510721dcd86adc50c2e366e5d7c76142ab/assets/Gmail.svg" alt="Gmail" height="30" width="35" /></a>
+<a href="mailto:boyliuxiaopeng@gmail.com" target="blank"><img align="center" src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/48fc16510721dcd86adc50c2e366e5d7c76142ab/assets/Gmail.svg" alt="Gmail" height="30" width="35" /></a>
 </p>
 </details>
+
+
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=footer&text=Thanks%20for%20Visiting!&fontSize=60&fontAlignY=62&fontColor=ffffff&desc=Let%27s%20Connect%20and%20Build%20Something%20Amazing!&descSize=28&descAlignY=82" alt="Thanks for Visiting! Let's Connect and Build Something Amazing!" />
