@@ -32,7 +32,7 @@
 - **Passionate about AIGC**, continuously exploring practical applications of AI in educational settings
 - 🌱 目前正在学习：PETS 四级、大模型应用、自动化工作流
 - Currently studying: PETS Level 4, large language model applications, and automated workflows
-- 💬 乐于交流的话题：物理教学、教育技术、AI 工具
+- 💬 乐于交流的话题：大学物理教学、物理教育技术、AIGC 工具
 - Topics I enjoy discussing: physics teaching, educational technology, and AI tools
 
 
