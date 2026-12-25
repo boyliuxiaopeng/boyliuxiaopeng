@@ -74,46 +74,66 @@
 ## 🛠️ Languages & Tools
 <h3 align="center">🤖 AI & Automation</h3>
 <p align="center">
-<!-- Python -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/>
-<!-- Docker -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/>
-<!-- LangChain -->
-<img src="https://raw.githubusercontent.com/boyliuxiaopeng/boyliuxiaopeng/main/assets/langchain.svg" alt="langchain" width="40" height="40" onerror="this.style.display='none'"/>
-<!-- Hugging Face -->
-<img src="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg" alt="huggingface" width="40" height="40"/>
-<!-- OpenAI -->
-<img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/openai.svg" alt="openai" width="40" height="40"/>
-<!-- Git -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="git" width="40" height="40"/>
+  <!-- Python -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" width="40" height="40"/>
+  <!-- Docker -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="40" height="40"/>
+  <!-- LangChain（Simple Icons 官方图标，带浅/深色适配） -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/langchain/white">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/langchain/1C3C3C">
+    <img src="https://cdn.simpleicons.org/langchain/1C3C3C" alt="LangChain" title="LangChain" width="40" height="40"/>
+  </picture>
+  <!-- Hugging Face -->
+  <img src="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg" alt="Hugging Face" title="Hugging Face" width="40" height="40"/>
+  <!-- OpenAI -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg" alt="OpenAI" title="OpenAI" width="40" height="40"/>
+  </picture>
+  <!-- Gemini（Simple Icons googlegemini，带浅/深色适配） -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/googlegemini/white">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/googlegemini/4796E3">
+    <img src="https://cdn.simpleicons.org/googlegemini/4796E3" alt="Gemini" title="Gemini" width="40" height="40"/>
+  </picture>
+  <!-- Git -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" title="Git" width="40" height="40"/>
 </p>
 
 <h3 align="center">📚 Teaching & Documentation</h3>
 <p align="center">
-<!-- LaTeX -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/latex/latex-original.svg" alt="latex" width="40" height="40"/>
-<!-- Jupyter -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="40" height="40"/>
-<!-- Markdown -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/markdown/markdown-original.svg" alt="markdown" width="40" height="40"/>
-<!-- Office -->
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=office&theme=dark">
-<source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=office&theme=light">
-<img src="https://skillicons.dev/icons?i=office&theme=light" alt="microsoft office" width="40" height="40"/>
-</picture>
-<!-- Notion -->
-<img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/notion.svg" alt="notion" width="40" height="40"/>
+  <!-- LaTeX -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/latex/latex-original.svg" alt="LaTeX" title="LaTeX" width="40" height="40"/>
+  <!-- Jupyter -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter" title="Jupyter" width="40" height="40"/>
+  <!-- Markdown -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/markdown/markdown-original.svg" alt="Markdown" title="Markdown" width="40" height="40"/>
+  <!-- Office -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=office&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=office&theme=light">
+    <img src="https://skillicons.dev/icons?i=office&theme=light" alt="Microsoft Office" title="Microsoft Office" width="40" height="40"/>
+  </picture>
+  <!-- Notion（适配深色/浅色主题） -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg" alt="Notion" title="Notion" width="40" height="40"/>
+  </picture>
 </p>
+
+
 
 <h3 align="center">🎨 Design & Platform</h3>
 <p align="center">
-<!-- Photoshop -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-plain.svg" alt="photoshop" width="40" height="40"/>
-<!-- Windows -->
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" alt="windows" width="40" height="40"/>
-<!-- VS Code -->
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="vscode" width="40" height="40"/>
+  <!-- Photoshop -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-original.svg" alt="Photoshop" title="Photoshop" width="40" height="40" />
+  <!-- Windows -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" alt="Windows" title="Windows" width="40" height="40" />
+  <!-- VS Code -->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" title="VS Code" width="40" height="40" />
 </p>
 
 
