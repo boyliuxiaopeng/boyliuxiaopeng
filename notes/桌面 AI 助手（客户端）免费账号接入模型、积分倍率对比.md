@@ -1,3 +1,7 @@
+2026年12月25日
+<img width="3036" height="1962" alt="5a0c9a37f4efa663e1e15d019399d2de" src="https://github.com/user-attachments/assets/1e636651-c5c2-4489-94b8-666bd5fd199f" />
+
+
 ### 桌面 AI 助手（客户端）免费账号接入模型、Credits（积分）倍率对比（2026年12月16日）
 
 > 左上角原为斜线表头：各客户端／倍率／模型；下表以“模型”为行标题，各客户端列为对应倍率。
