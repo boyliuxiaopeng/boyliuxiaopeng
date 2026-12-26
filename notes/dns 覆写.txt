@@ -1,6 +1,6 @@
-# 仅修改 default-nameserver 和 proxy-server-nameserver 为加密直连 DoH。
 dns:
   enable: true
+  ipv6: false
   listen: ':53'
   enhanced-mode: 'fake-ip'
   fake-ip-range: '198.18.0.1/16'
@@ -10,8 +10,83 @@ dns:
   respect-rules: true
   use-hosts: false
   use-system-hosts: false
-  ipv6: false
+
+  default-nameserver:
+    - '223.5.5.5'
+    - '223.6.6.6'
+    - '119.29.29.29'
+
+  direct-nameserver:
+    - 'https://223.5.5.5/dns-query'
+    - 'https://223.6.6.6/dns-query'
+  direct-nameserver-follow-policy: false
+
+  proxy-server-nameserver:
+    - 'https://223.5.5.5/dns-query#DIRECT'
+    - 'https://223.6.6.6/dns-query#DIRECT'
+
+  nameserver:
+    - 'https://223.5.5.5/dns-query#DIRECT'
+    - 'https://223.6.6.6/dns-query#DIRECT'
+
+  nameserver-policy:
+    'geosite:private':
+      - 'system'
+    'geosite:cn':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.cn':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.quark.cn':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.aliyuncs.com':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.icourse163.org':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.xiaomi.com':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+    '+.deepseek.com':
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'https://223.6.6.6/dns-query#DIRECT'
+
+  fallback:
+    - 'https://1.1.1.1/dns-query#DNS-PROXY'
+    - 'https://8.8.8.8/dns-query#DNS-PROXY'
+
+  fallback-filter:
+    domain:
+      - '+.google.com'
+      - '+.facebook.com'
+      - '+.youtube.com'
+      - '+.twitter.com'
+      - '+.x.com'
+      - '+.instagram.com'
+      - '+.github.com'
+      - '+.openai.com'
+      - '+.chatgpt.com'
+      - '+.claude.ai'
+    geoip: true
+    geoip-code: 'CN'
+    ipcidr:
+      - '240.0.0.0/4'
+      - '0.0.0.0/32'
+
   fake-ip-filter:
+    # 局域网与国内域名（直连不分配 Fake-IP）
+    - 'geosite:private'
+    - 'geosite:cn'
+    - '+.cn'
+    - '+.quark.cn'
+    - '+.aliyuncs.com'
+    - '+.icourse163.org'
+    - '+.xiaomi.com'
+    - '+.deepseek.com'
+    # 保留你原有的局域网/校时/STUN/连通性检测规则
     - '*.lan'
     - '*.local'
     - '*.arpa'
@@ -48,36 +123,5 @@ dns:
     - 'tendawifi.com'
     - 'my.router'
     - 'mygateway'
-  default-nameserver:
-    - 'https://223.5.5.5/dns-query#DIRECT'
-    - 'https://223.6.6.6/dns-query#DIRECT'
-  nameserver:
-    - 'https://1.1.1.1/dns-query#DNS-PROXY'
-    - 'https://8.8.8.8/dns-query#DNS-PROXY'
-  nameserver-policy: {}
-  direct-nameserver-follow-policy: false
-  fallback-filter:
-    geoip: true
-    geoip-code: 'CN'
-    ipcidr:
-      - '240.0.0.0/4'
-      - '0.0.0.0/32'
-    domain:
-      - '+.google.com'
-      - '+.facebook.com'
-      - '+.youtube.com'
-      - '+.twitter.com'
-      - '+.x.com'
-      - '+.instagram.com'
-      - '+.github.com'
-      - '+.openai.com'
-      - '+.chatgpt.com'
-      - '+.claude.ai'
-  fallback:
-    - 'https://1.1.1.1/dns-query#DNS-PROXY'
-    - 'https://8.8.8.8/dns-query#DNS-PROXY'
-  proxy-server-nameserver:
-    - 'https://223.5.5.5/dns-query#DIRECT'
-    - 'https://223.6.6.6/dns-query#DIRECT'
-  direct-nameserver: []
+
 hosts: {}
