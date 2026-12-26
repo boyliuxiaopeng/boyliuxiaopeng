@@ -1,133 +1,289 @@
-// 优化版；用于 Clash Verge Rev 全局扩展脚本（JavaScript）。
-// DNS 设置统一由 DNS 覆写管理；本脚本仅重建 DNS 专用策略组。
-// DNS-自动只在美国、日本、台湾节点中测速选择；各地区组可手选。
-// 自动测速仅衡量测试网址连通性，不代表实际 DoH 查询延迟。
-function main(config) {
-  if (!config || typeof config !== "object" || Array.isArray(config)) {
-    throw new Error("全局扩展脚本需要一个有效的配置对象");
-  }
-  // DNS-PROXY 等为本脚本保留组名；普通节点重名时明确报错。
-  if (!Array.isArray(config["proxy-groups"])) {
-    config["proxy-groups"] = [];
-  }
 
-  // 两位地区代码必须由常见分隔符或字符串边界包围。
-  function codePattern(code) {
-    return "(^|[\\s_\\-\\[\\]()|/.,:：·])" +
-      code +
-      "([\\s_\\-\\[\\]()|/.,:：·]|$)";
-  }
+// ============================================================
+// Clash Verge Rev v2.6.0 全局扩展脚本
+// 版本：V1.0
+// 功能：独立 DNS-PROXY 策略组
+// 配套：DNS 覆写3
+//
+// 设计原则：
+// 1. 优先筛选美国、日本、中国台湾节点
+// 2. 兼容单节点 VPS 和多节点机场
+// 3. 不主动添加 DIRECT 回退
+// 4. 不修改 DNS、Rules、TUN、IPv6 等配置
+// ============================================================
 
-  const regions = [
-    {
-      name: "DNS-美国",
-      pattern:
-        "🇺🇸|美国|美國|USA|United States|America|" +
-        "Los Angeles|San Jose|San Francisco|Seattle|" +
-        "Chicago|Dallas|Ashburn|Phoenix|New York|Washington|" +
-        "洛杉矶|洛杉磯|旧金山|舊金山|西雅图|西雅圖|" +
-        "芝加哥|达拉斯|達拉斯|纽约|紐約|华盛顿|華盛頓|" +
-        codePattern("US")
-    },
-    {
-      name: "DNS-日本",
-      pattern:
-        "🇯🇵|日本|Japan|Tokyo|Osaka|东京|東京|大阪|" +
-        codePattern("JP")
-    },
-    {
-      name: "DNS-台湾",
-      pattern:
-        "🇹🇼|台湾|台灣|臺灣|Taiwan|Taipei|Kaohsiung|Taichung|Tainan|" +
-        "台北|臺北|高雄|台中|臺中|台南|臺南|" +
-        codePattern("TW")
-    },
-    {
-      name: "DNS-香港",
-      pattern:
-        "🇭🇰|香港|Hong Kong|HongKong|Kowloon|九龙|九龍|" +
-        codePattern("HK")
-    },
-    {
-      name: "DNS-新加坡",
-      pattern:
-        "🇸🇬|新加坡|狮城|獅城|Singapore|" +
-        codePattern("SG") + "|" + codePattern("SGP")
+function main(config, profileName) {
+
+  // ==========================================================
+  // 1. 用户自定义参数
+  // ==========================================================
+
+  const SETTINGS = {
+
+    // DNS 专用策略组名称
+    groupName: "DNS-PROXY",
+
+    // 是否将策略组置顶
+    putFirst: true,
+
+    // 是否输出诊断日志
+    enableLog: true,
+
+    // 无优先地区节点时，允许使用其他真实代理节点
+    allowOtherRegions: true,
+
+    // 地区优先顺序
+    regions: [
+      {
+        name: "美国",
+        pattern: /美国|美國|美西|美东|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|纽约|紐約|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|\bUSA?\b|\bLAX\b|\bSJC\b|\bSEA\b|\bNYC\b/i
+      },
+      {
+        name: "日本",
+        pattern: /日本|东京|東京|大阪|埼玉|名古屋|Japan|Tokyo|Osaka|Saitama|Nagoya|🇯🇵|\bJP\b|\bJPN\b|\bNRT\b|\bHND\b|\bKIX\b/i
+      },
+      {
+        name: "中国台湾",
+        pattern: /台湾|臺灣|台灣|台北|臺北|高雄|新北|Taiwan|Taipei|Kaohsiung|🇹🇼|\bTW\b|\bTWN\b|\bTPE\b/i
+      }
+    ],
+
+    // 排除流量信息、订阅公告及无效节点
+    excludePattern: /剩余流量|剩餘流量|套餐到期|到期时间|到期時間|有效期至|流量重置|官网地址|官方地址|订阅更新|訂閱更新|请勿使用|禁止使用|Traffic\s*Remaining|Expire\s*Date|Reset\s*Date/i
+
+  };
+
+
+  // ==========================================================
+  // 2. 日志函数
+  // ==========================================================
+
+  function log(message) {
+    if (SETTINGS.enableLog) {
+      console.log("[DNS-PROXY] " + message);
     }
+  }
+
+  log("========== START ==========");
+  log("当前订阅：" + (profileName || "未知订阅"));
+
+
+  // ==========================================================
+  // 3. 读取订阅配置
+  // ==========================================================
+
+  const proxies = Array.isArray(config["proxies"])
+    ? config["proxies"]
+    : [];
+
+  const groups = Array.isArray(config["proxy-groups"])
+    ? config["proxy-groups"]
+    : [];
+
+  const providers =
+    config["proxy-providers"] &&
+    typeof config["proxy-providers"] === "object"
+      ? config["proxy-providers"]
+      : {};
+
+  const providerNames = Object.keys(providers);
+
+  log("原始代理节点：" + proxies.length);
+  log("原始策略组：" + groups.length);
+  log("代理提供者：" + providerNames.length);
+
+
+  // ==========================================================
+  // 4. 筛选有效代理节点
+  // ==========================================================
+
+  const excludedTypes = [
+    "direct",
+    "reject",
+    "reject-drop",
+    "pass",
+    "compatible"
   ];
 
-  const managedNames = [
-    "DNS-PROXY",
-    "DNS-自动",
-    "DNS-全部",
-    ...regions.map(region => region.name)
+  const excludedNames = [
+    "DIRECT",
+    "REJECT",
+    "REJECT-DROP",
+    "PASS",
+    "COMPATIBLE"
   ];
 
-  const nodes = Array.isArray(config.proxies) ? config.proxies : [];
-  nodes.forEach(node => {
-    if (node && managedNames.includes(node.name)) {
-      throw new Error("节点名称与 DNS 策略组冲突：" + node.name + "，请先重命名该节点");
-    }
+  const validNames = [
+    ...new Set(
+      proxies
+        .filter(proxy => {
+
+          if (!proxy || typeof proxy.name !== "string") {
+            return false;
+          }
+
+          const name = proxy.name.trim();
+          const type = String(proxy.type || "").toLowerCase();
+
+          if (!name) {
+            return false;
+          }
+
+          if (excludedNames.includes(name.toUpperCase())) {
+            return false;
+          }
+
+          if (excludedTypes.includes(type)) {
+            return false;
+          }
+
+          if (SETTINGS.excludePattern.test(name)) {
+            return false;
+          }
+
+          return true;
+
+        })
+        .map(proxy => proxy.name)
+    )
+  ];
+
+  log("有效静态节点：" + validNames.length);
+
+
+  // ==========================================================
+  // 5. 按优先地区筛选节点
+  // ==========================================================
+
+  const preferredNames = [];
+
+  SETTINGS.regions.forEach(region => {
+
+    const matched = validNames.filter(
+      name => region.pattern.test(name)
+    );
+
+    log(region.name + "节点：" + matched.length);
+
+    matched.forEach(name => {
+      if (!preferredNames.includes(name)) {
+        preferredNames.push(name);
+      }
+    });
+
   });
 
-  // 只删除本脚本管理的同名组，保留订阅其他组。
-  config["proxy-groups"] = config["proxy-groups"].filter(
-    group => group && !managedNames.includes(group.name)
-  );
 
-  const regionGroups = regions.map(region => ({
-    name: region.name,
+  // ==========================================================
+  // 6. 确定 DNS 专用节点
+  // ==========================================================
+
+  let selectedNames = [];
+
+  if (preferredNames.length > 0) {
+
+    selectedNames = preferredNames;
+
+    log("使用优先地区节点");
+
+  } else if (SETTINGS.allowOtherRegions && validNames.length > 0) {
+
+    // 兼容 DMIT 等节点名称没有地区标识的订阅
+    selectedNames = validNames;
+
+    log("未匹配优先地区，使用其他真实代理节点");
+
+  }
+
+
+  // ==========================================================
+  // 7. 构建 DNS-PROXY 策略组
+  // ==========================================================
+
+  const dnsGroup = {
+    name: SETTINGS.groupName,
     type: "select",
-    "include-all": true,
-    "exclude-type": "Direct|Reject|RejectDrop|Compatible|Pass|Dns",
-    "empty-fallback": "REJECT",
-    filter: "(?i)(" + region.pattern + ")"
-  }));
-
-  const autoGroup = {
-    name: "DNS-自动",
-    type: "url-test",
-    "include-all": true,
-    "exclude-type": "Direct|Reject|RejectDrop|Compatible|Pass|Dns",
-    "empty-fallback": "REJECT",
-    // 自动选择尊重美、日、台偏好；香港、新加坡和全部节点由用户手选。
-    filter:
-      "(?i)(" +
-      regions.slice(0, 3).map(region => region.pattern).join("|") +
-      ")",
-    // 组内没有节点时使用 REJECT，不静默改走直连。
-    url: "https://www.gstatic.com/generate_204",
-    "expected-status": 204,
-    interval: 300,
-    tolerance: 50,
-    timeout: 5000,
-    lazy: true
+    hidden: false
   };
 
-  const allGroup = {
-    name: "DNS-全部",
-    type: "select",
-    "include-all": true,
-    "exclude-type": "Direct|Reject|RejectDrop|Compatible|Pass|Dns",
-    "empty-fallback": "REJECT"
-  };
+  if (selectedNames.length > 0) {
 
-  const proxyGroup = {
-    name: "DNS-PROXY",
-    type: "select",
-    proxies: [
-      "DNS-自动",
-      ...regions.map(region => region.name),
-      "DNS-全部"
-    ]
-  };
+    dnsGroup.proxies = selectedNames;
 
-  config["proxy-groups"].push(
-    ...regionGroups,
-    autoGroup,
-    allGroup,
-    proxyGroup
-  );
+  } else if (
+    providerNames.length > 0 &&
+    SETTINGS.allowOtherRegions
+  ) {
+
+    // 动态代理提供者兼容模式
+    // 此模式无法在脚本执行阶段逐一审核提供者节点
+    dnsGroup.use = providerNames;
+
+    log("使用 Proxy Providers 兼容模式");
+    log("注意：提供者节点未经过逐一地区筛选");
+
+  } else {
+
+    // 不生成包含 DIRECT 的空组
+    log("ERROR：没有符合条件的代理节点");
+    log("请检查订阅或节点筛选设置");
+    log("保留原始配置，不生成空策略组");
+    log("========== END ==========");
+
+    return config;
+
+  }
+
+
+  // ==========================================================
+  // 8. 清理同名策略组及历史测试组
+  // ==========================================================
+
+  const newGroups = groups.filter(group => {
+
+    if (!group) {
+      return false;
+    }
+
+    return (
+      group.name !== SETTINGS.groupName &&
+      group.name !== "SCRIPT-TEST"
+    );
+
+  });
+
+
+  // ==========================================================
+  // 9. 写入 DNS 专用策略组
+  // ==========================================================
+
+  if (SETTINGS.putFirst) {
+
+    newGroups.unshift(dnsGroup);
+
+  } else {
+
+    newGroups.push(dnsGroup);
+
+  }
+
+  config["proxy-groups"] = newGroups;
+
+
+  // ==========================================================
+  // 10. 输出最终诊断信息
+  // ==========================================================
+
+  log("策略组名称：" + SETTINGS.groupName);
+  log("静态入选节点：" + selectedNames.length);
+  log("最终策略组数量：" + newGroups.length);
+
+  log("策略组配置：" + JSON.stringify(dnsGroup));
+
+  log("DNS-PROXY 生成成功");
+  log("未修改 DNS、Rules、TUN、IPv6 和端口配置");
+  log("========== END ==========");
 
   return config;
+
 }
