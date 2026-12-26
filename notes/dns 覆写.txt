@@ -11,24 +11,29 @@ dns:
   use-hosts: false
   use-system-hosts: false
 
+  # 仅用于引导解析 DoH 地址，不参与日常网页域名查询
   default-nameserver:
     - '223.5.5.5'
     - '223.6.6.6'
     - '119.29.29.29'
 
+  # 仅用于命中 DIRECT 规则时的直连域名解析
   direct-nameserver:
     - 'https://223.5.5.5/dns-query'
     - 'https://223.6.6.6/dns-query'
   direct-nameserver-follow-policy: false
 
+  # 仅用于解析代理节点服务器本身的地址（必需）
   proxy-server-nameserver:
     - 'https://223.5.5.5/dns-query#DIRECT'
     - 'https://223.6.6.6/dns-query#DIRECT'
 
+  # 核心防泄露改动：默认全部走境外代理 DoH
   nameserver:
-    - 'https://223.5.5.5/dns-query#DIRECT'
-    - 'https://223.6.6.6/dns-query#DIRECT'
+    - 'https://1.1.1.1/dns-query#DNS-PROXY'
+    - 'https://8.8.8.8/dns-query#DNS-PROXY'
 
+  # 国内与局域网域名精确分流给国内 DNS，不走境外绕路
   nameserver-policy:
     'geosite:private':
       - 'system'
@@ -54,27 +59,8 @@ dns:
       - 'https://223.5.5.5/dns-query#DIRECT'
       - 'https://223.6.6.6/dns-query#DIRECT'
 
-  fallback:
-    - 'https://1.1.1.1/dns-query#DNS-PROXY'
-    - 'https://8.8.8.8/dns-query#DNS-PROXY'
-
-  fallback-filter:
-    domain:
-      - '+.google.com'
-      - '+.facebook.com'
-      - '+.youtube.com'
-      - '+.twitter.com'
-      - '+.x.com'
-      - '+.instagram.com'
-      - '+.github.com'
-      - '+.openai.com'
-      - '+.chatgpt.com'
-      - '+.claude.ai'
-    geoip: true
-    geoip-code: 'CN'
-    ipcidr:
-      - '240.0.0.0/4'
-      - '0.0.0.0/32'
+  # 关闭 fallback，杜绝未匹配域名被并发发给国内 DNS
+  fallback: []
 
   fake-ip-filter:
     # 局域网与国内域名（直连不分配 Fake-IP）
